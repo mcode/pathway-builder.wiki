@@ -19,6 +19,9 @@ These can both be created using two basic concepts:
  - "actions", where a clinical activity, such as a prescription, procedure, or chemo regimen may be requested
  - "branches", where some aspect of the patient or their condition drives the path of care in one of multiple directions
 
+Because the FHIR resources depend on boolean-valued expressions as well as allow for more complex logic to drive dynamic values, there are multiple approaches that pathways could be represented using FHIR and CQL.  
+One extreme is to include all branching and evaluation logic within the CQL itself, and the FHIR only represents a single action of "do whatever the CQL says to do next". That's generally against the spirit of the CPG data model though, and probably not easy to maintain either. The ideal approach would logically split out the FHIR and CQL to leverage each one's strengths.
+
 ## Resources/Profiles
 The central resource in all of this is the `PlanDefinition`, with `ActivityDefinition`, `Library`, and `CarePlan` resources also involved.
 
