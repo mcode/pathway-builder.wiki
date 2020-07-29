@@ -11,7 +11,7 @@ The fundamental goal of this project is to bring the mCODE data standard into th
 Note: the hierarchy of profiles within the CPG IG is Shareable < Computable < Shareable < Executable. We should always aim to implement the highest level (i.e., Executable) whenever possible, unless there is a compelling reason not to.
 
 ## Approach
-We want to support two basic paradigms for "pathway" creation:
+We want to support two basic paradigms for pathway creation:
  - Small, modularized pathways, which represent a single phase of "action" and can be linked together in various ways
  - Large, longitudinal pathways, which represent an entire sequence of care for a patient's cancer
 
