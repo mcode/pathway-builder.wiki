@@ -8,6 +8,8 @@ The fundamental goal of this project is to bring the mCODE data standard into th
 ## FHIR Clinical Guidelines
 (Put a brief summary of the CPG IG and FHIR clinical reasoning module here. Copious links encouraged)
 
+Note: the hierarchy of profiles within the CPG IG is Shareable < Computable < Shareable < Executable. We should always aim to implement the highest level (i.e., Executable) whenever possible, unless there is a compelling reason not to.
+
 ## Approach
 We want to support two basic paradigms for "pathway" creation:
  - Small, modularized pathways, which represent a single phase of "action" and can be linked together in various ways
@@ -26,10 +28,10 @@ The central resource in all of this is the `PlanDefinition`, with `ActivityDefin
 
 | Name | Description |
 |------|-------------|
-| `CPGComputablePathwayDefinition` | ... |
-| `` | ... |
-| `` | ... |
-| `` | ... |
+| [`CPGPublishablePathwayDefinition`](http://build.fhir.org/ig/HL7/cqf-recommendations/StructureDefinition-cpg-publishableplandefinition.html) | ... |
+| [`CPGPathwayDefinition`](http://build.fhir.org/ig/HL7/cqf-recommendations/StructureDefinition-cpg-pathwaydefinition.html) | ... |
+| [`CPGStrategyDefinition`](http://build.fhir.org/ig/HL7/cqf-recommendations/StructureDefinition-cpg-strategydefinition.html) | ... |
+| [`CPGRecommendationDefinition`](http://build.fhir.org/ig/HL7/cqf-recommendations/StructureDefinition-cpg-recommendationdefinition.html) | ... |
 
 ### ActivityDefinition
 The `ActivityDefinition` resources represent the detailed definition of "actions" as described above. If an activity is determined to be applicable, then the `code` and/or `product[x]` fields will be used to populate a corresponding Request resource.
