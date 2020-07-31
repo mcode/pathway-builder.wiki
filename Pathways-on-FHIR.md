@@ -100,4 +100,4 @@ The basic flow of `PlanDefinition$apply` is as follows:
        - apply any `dynamicValue`s from the PlanDefinition.action, if any, to the result
        - **note it does not use any other fields on PlanDefinition.action, such as `relatedAction`, `trigger`, `input`/'output`, etc...**
 
-There is also a `resolveCdsHooksPlanDefinition` function, which is never actually directly called in the code that I can see, and it has the comment "For library use". At a glance it seems much more robust, and this comment on an issue in the repo confirms that: https://github.com/DBCG/cqf-ruler/issues/45#issuecomment-389242647
+There is also a `resolveCdsHooksPlanDefinition` function, which is never actually directly called in the code that I can see, and it has the comment "For library use". At a glance it seems much more robust, including for example generating RequestGroups which the $apply version does not, and this comment on an issue in the repo confirms that: https://github.com/DBCG/cqf-ruler/issues/45#issuecomment-389242647
