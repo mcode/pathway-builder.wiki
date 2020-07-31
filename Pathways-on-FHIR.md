@@ -13,11 +13,11 @@ Note: the hierarchy of profiles within the CPG IG is Shareable < Computable < Sh
 ## Approach
 We want to support two basic paradigms for pathway creation:
  - Small, modularized pathways, which represent a single phase of "action" and can be linked together in various ways
- - Large, longitudinal pathways, which represent an entire sequence of care for a patient's cancer
+ - Large, longitudinal pathways, which represent an entire sequence of care, with branching options, for a certain kind of cancer
 
 These can both be created using two basic concepts:
  - "actions", where a clinical activity, such as a prescription, procedure, or chemo regimen may be requested
- - "branches", where some aspect of the patient or their condition drives the path of care in one of multiple directions
+ - "branches", where some aspect of the patient's demographics or their condition drives the path of care in one of multiple directions
 
 Because the FHIR resources depend on boolean-valued expressions as well as allow for more complex logic to drive dynamic values, there are multiple approaches that pathways could be represented using FHIR and CQL.  
 One extreme is to include all branching and evaluation logic within the CQL itself, and the FHIR only represents a single action of "do whatever the CQL says to do next". That's generally against the spirit of the CPG data model though, and probably not easy to maintain either. The ideal approach would logically split out the FHIR and CQL to leverage each one's strengths.
@@ -31,9 +31,9 @@ The central resource in all of this is the `PlanDefinition`, with `ActivityDefin
 
 | Name | Description |
 |------|-------------|
-| [`CPGPublishablePathwayDefinition`](http://build.fhir.org/ig/HL7/cqf-recommendations/StructureDefinition-cpg-publishableplandefinition.html) | ... |
-| [`CPGPathwayDefinition`](http://build.fhir.org/ig/HL7/cqf-recommendations/StructureDefinition-cpg-pathwaydefinition.html) | ... |
-| [`CPGStrategyDefinition`](http://build.fhir.org/ig/HL7/cqf-recommendations/StructureDefinition-cpg-strategydefinition.html) | ... |
+| [`CPGPublishablePlanDefinition`](http://build.fhir.org/ig/HL7/cqf-recommendations/StructureDefinition-cpg-publishableplandefinition.html) | The "publishable" level profile for PlanDefinition. Further profiles (below) build on this one. |
+| [`CPGPathwayDefinition`](http://build.fhir.org/ig/HL7/cqf-recommendations/StructureDefinition-cpg-pathwaydefinition.html) | "A pathway provides groupings of strategies to provide a longitudinal view of the guideline" |
+| [`CPGStrategyDefinition`](http://build.fhir.org/ig/HL7/cqf-recommendations/StructureDefinition-cpg-strategydefinition.html) | "Strategies are used to group recommendations together, typically focused on a particular condition or state within the overall guideline or pathway" |
 | [`CPGRecommendationDefinition`](http://build.fhir.org/ig/HL7/cqf-recommendations/StructureDefinition-cpg-recommendationdefinition.html) | ... |
 
 ### ActivityDefinition
