@@ -78,6 +78,8 @@ For example, one might imagine a "Pathway" for Breast Cancer, a "Strategy" for "
 
 The most complete resource for explaining the relationship between the "Pathway", "Strategy", and "Recommendation" is at http://build.fhir.org/ig/HL7/cqf-recommendations/documentation-approach-12-03-cpg-plan.html
 
+From conversations with Bryn Rhodes each BINV in the NCCN guidelines would map to a "Recommendation". Due to complexities in programmatically splitting "Strategy" into "Recommendation", the current approach is to map each pathway in the builder to a "Recommendation".
+
 ##### [`CPGPathwayDefinition`](http://build.fhir.org/ig/HL7/cqf-recommendations/StructureDefinition-cpg-pathwaydefinition.html)
 > "A pathway provides groupings of strategies to provide a longitudinal view of the guideline" 
 
