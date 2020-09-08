@@ -47,8 +47,7 @@ where:
 * `definitionCanonical` is defined for action nodes, otherwise undefined
 * `condition` is defined when the parent node is a branch, otherwise undefined
 * `action` is defined for nested branch nodes, otherwise undefined
-
-* `relatedAction` is defined for all 
+* `relatedAction` defines all of the parent and child transitions
 
 #### Action Nodes
 ![Screen Shot 2020-09-08 at 1 45 19 PM](https://user-images.githubusercontent.com/53485517/92510241-8b91b200-f1d9-11ea-97b1-43fc6ccb67cf.png)
