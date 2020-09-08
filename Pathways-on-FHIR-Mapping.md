@@ -1,6 +1,6 @@
 # Pathways to CPG Mapping
 
-This is an evolving wiki page for mapping the internal data model for pathways into CPG. This page builds off [Pathways on FHIR]() and [Pathways on FHIR Resources]()
+This is an evolving wiki page for mapping the internal data model for pathways into CPG. This page builds off [Pathways on FHIR](https://github.com/mcode/pathway-builder/wiki/Pathways-on-FHIR) and [Pathways on FHIR Resources](https://github.com/mcode/pathway-builder/wiki/Pathways-on-FHIR-Resources).
 
 
 ## Overview
