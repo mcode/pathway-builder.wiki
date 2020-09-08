@@ -120,12 +120,12 @@ Profile diff:
    - definition[x] fixed to `canonical(ActivityDefinition)`, not PlanDefinition. So a Recommendation must be self-contained, and does not link to others (Any links to "subsequent" actions must be represented in a parent Strategy or Pathway definition)
 
 **Mapping Camino Pathways into Recommendations**
-![Screen Shot 2020-08-06 at 2 45 22 PM](https://user-images.githubusercontent.com/53485517/92508272-5d5ea300-f1d6-11ea-8af4-12b89f57d7e5.png)
+![Screen Shot 2020-08-06 at 2 45 22 PM](https://user-images.githubusercontent.com/53485517/92508478-b4647800-f1d6-11ea-9004-54d665dcd487.png)
 
 
 Camino "transitions" map into PlanDefinition as well, as the "applicability"-type conditions on actions. This is where the CQL determining whether an action is appropriate will be placed. 
 
-![image](https://user-images.githubusercontent.com/13512036/89570452-38040100-d7f4-11ea-9fab-400361a0acc3.png)
+![image](https://user-images.githubusercontent.com/53485517/92508547-d0681980-f1d6-11ea-9ce2-d72e93883ba9.png)
 
 #### $apply operation
 
