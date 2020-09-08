@@ -108,17 +108,6 @@ Profile diff:
    - title, description, code required
    - some other fields disallowed: type, \*Behavior (except selectionBehavior), transform, dynamicValue
 
-**Mapping Camino Pathways into Strategies**
-![Screen Shot 2020-08-06 at 2 45 22 PM](https://user-images.githubusercontent.com/13512036/89570035-97addc80-d7f3-11ea-8fee-5e2442f2523f.png)
-
-
-Camino "transitions" map into PlanDefinition as well, as the "applicability"-type conditions on actions. This is where the CQL determining whether an action is appropriate will be placed. 
-![image](https://user-images.githubusercontent.com/13512036/89570452-38040100-d7f4-11ea-9fab-400361a0acc3.png)
-
-
-Note: Camino includes additional CQL on each action to determine when the action has been performed, to move execution onto the next node in the pathway. We can include that here, but it doesn't align super well with a one-time execution philosophy. My suggestion is we leave that "is X done?" and "is X in progress?" CQL out, and it will be an implementation detail of whatever system processes the RequestGroup within the CarePlan.
-
-
 ##### [`CPGRecommendationDefinition`](http://build.fhir.org/ig/HL7/cqf-recommendations/StructureDefinition-cpg-recommendationdefinition.html)
 Profile diff:
  - `type` =
@@ -128,6 +117,12 @@ Profile diff:
  - each `action`:
    - definition[x] fixed to `canonical(ActivityDefinition)`, not PlanDefinition. So a Recommendation must be self-contained, and does not link to others (Any links to "subsequent" actions must be represented in a parent Strategy or Pathway definition)
 
+**Mapping Camino Pathways into Strategies**
+![Screen Shot 2020-08-06 at 2 45 22 PM](https://user-images.githubusercontent.com/13512036/89570035-97addc80-d7f3-11ea-8fee-5e2442f2523f.png)
+
+
+Camino "transitions" map into PlanDefinition as well, as the "applicability"-type conditions on actions. This is where the CQL determining whether an action is appropriate will be placed. 
+![image](https://user-images.githubusercontent.com/13512036/89570452-38040100-d7f4-11ea-9fab-400361a0acc3.png)
 
 #### $apply operation
 
