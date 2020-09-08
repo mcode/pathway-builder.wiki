@@ -13,5 +13,48 @@ Mapping the pathway metadata to a Recommendation is very straight forward.
 ![Screen Shot 2020-08-06 at 2 45 22 PM](https://user-images.githubusercontent.com/53485517/92508478-b4647800-f1d6-11ea-9004-54d665dcd487.png)
 
 ### Nodes to `RecommendationDefinition.action`
+Unlike the pathway data model which has a discrete node for both action and branch, the Recommendation Definition only defines a list of actions. Each Action Node will map to its own `RecommendationDefinition.action`. The Branch Nodes do not become their own action _unless_ their parent is also a branch (nested branch node). Branch Nodes are represented in the Recommendation Definition as the `action.condition` property of the child transition. 
+
+The general mapping of `RecommendationDefinition.action` is:
+```json
+{
+  id: string, // automatically assigned
+  title: node.label,
+  description: ("Action for " | "Branch based on ") + node.label,
+  definitionCanonical?: canonical(ActivityDefinition),
+  condition?: [{
+    kind: "applicability",
+    expression: {
+      language: "text/cql",
+      expression: parent.transition.condition
+    }
+  }],
+  relatedAction?: [
+    {
+      actionId: string // parent action id,
+      relationship: "after-end"
+    },
+    {
+      actionId: string // child action id,
+      relationship: "before-start"
+    }
+  ],
+  action?: []
+}
+```
+
+where:
+* `definitionCanonical` is defined for action nodes, otherwise undefined
+* `condition` is defined when the parent node is a branch, otherwise undefined
+* `action` is defined for nested branch nodes, otherwise undefined
+
+* `relatedAction` is defined for all 
+
+#### Action Nodes
+![Screen Shot 2020-09-08 at 1 45 19 PM](https://user-images.githubusercontent.com/53485517/92510241-8b91b200-f1d9-11ea-97b1-43fc6ccb67cf.png)
+
+#### Nested Branch Nodes
+![Screen Shot 2020-09-08 at 1 46 38 PM](https://user-images.githubusercontent.com/53485517/92510363-ba0f8d00-f1d9-11ea-9133-850a130d4a81.png)
+
 
 ### `ActionNode.action` to Activity Definition
