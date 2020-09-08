@@ -56,3 +56,5 @@ where:
 ![Screen Shot 2020-09-08 at 2 01 57 PM](https://user-images.githubusercontent.com/53485517/92511822-dd3b3c00-f1db-11ea-816e-5f149c3e9c74.png)
 
 ### `ActionNode.action` to Activity Definition
+Even if a single Action Node has multiple `RecommendationDefinition.action`s they will have the same `definitionCanonical` to a single ActivityDefinition. The mapping is trivial:
+![Screen Shot 2020-09-08 at 2 45 41 PM](https://user-images.githubusercontent.com/53485517/92515665-f941dc00-f1e1-11ea-9911-efda0063d68c.png)
