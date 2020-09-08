@@ -2,7 +2,7 @@
 
 This is an evolving wiki page for mapping the internal data model for pathways into CPG. This page builds off [Pathways on FHIR](https://github.com/mcode/pathway-builder/wiki/Pathways-on-FHIR) and [Pathways on FHIR Resources](https://github.com/mcode/pathway-builder/wiki/Pathways-on-FHIR-Resources). 
 
-Powerpoint deck of mapping is available on Jira [here](https://jira.mitre.org/secure/attachment/42707/Pathways-on-FHIR.pptx).
+Powerpoint deck of mapping is available for download [here](https://jira.mitre.org/secure/attachment/42707/Pathways-on-FHIR.pptx).
 
 
 ## Overview
