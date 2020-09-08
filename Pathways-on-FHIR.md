@@ -47,6 +47,7 @@ These can both be created using three basic concepts:
 Because the FHIR resources depend on boolean-valued expressions as well as allow for more complex logic to drive dynamic values, there are multiple approaches that pathways could be represented using FHIR and CQL.  
 One extreme is to include all branching and evaluation logic within the CQL itself, and the FHIR only represents a single action of "do whatever the CQL says to do next". That's generally against the spirit of the CPG data model though, and probably not easy to maintain either. The ideal approach would logically split out the FHIR and CQL to leverage each one's strengths.
 
+For a detailed approach on how to map the internal pathways data model to CPG see the [Pathways on FHIR Mapping](https://github.com/mcode/pathway-builder/wiki/Pathways-on-FHIR-Mapping) page.
 
 
 ## Notes on CQF Ruler
