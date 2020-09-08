@@ -47,13 +47,12 @@ where:
 * `definitionCanonical` is defined for action nodes, otherwise undefined
 * `condition` is defined when the parent node is a branch, otherwise undefined
 * `action` is defined for nested branch nodes, otherwise undefined
-* `relatedAction` defines all of the parent and child transitions
+* `relatedAction` defines all of the parent and child transitions for Action Nodes only
 
 #### Action Nodes
-![Screen Shot 2020-09-08 at 1 45 19 PM](https://user-images.githubusercontent.com/53485517/92510241-8b91b200-f1d9-11ea-97b1-43fc6ccb67cf.png)
+![Screen Shot 2020-09-08 at 2 01 19 PM](https://user-images.githubusercontent.com/53485517/92511760-c694e500-f1db-11ea-9f77-5568750d5b24.png)
 
 #### Nested Branch Nodes
-![Screen Shot 2020-09-08 at 1 46 38 PM](https://user-images.githubusercontent.com/53485517/92510363-ba0f8d00-f1d9-11ea-9133-850a130d4a81.png)
-
+![Screen Shot 2020-09-08 at 2 01 57 PM](https://user-images.githubusercontent.com/53485517/92511822-dd3b3c00-f1db-11ea-816e-5f149c3e9c74.png)
 
 ### `ActionNode.action` to Activity Definition
