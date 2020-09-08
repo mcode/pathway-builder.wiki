@@ -16,7 +16,7 @@ Mapping the pathway metadata to a Recommendation is very straight forward.
 Unlike the pathway data model which has a discrete node for both action and branch, the Recommendation Definition only defines a list of actions. Each Action Node will map to its own `RecommendationDefinition.action`. The Branch Nodes do not become their own action _unless_ their parent is also a branch (nested branch node). Branch Nodes are represented in the Recommendation Definition as the `action.condition` property of the child transition. 
 
 The general mapping of `RecommendationDefinition.action` is:
-```json
+```
 {
   id: string, // automatically assigned
   title: node.label,
@@ -39,7 +39,7 @@ The general mapping of `RecommendationDefinition.action` is:
       relationship: "before-start"
     }
   ],
-  action?: []
+  action?: [ {Action} ] // child actions
 }
 ```
 
