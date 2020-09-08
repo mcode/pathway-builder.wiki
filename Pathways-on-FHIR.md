@@ -108,6 +108,8 @@ Profile diff:
    - title, description, code required
    - some other fields disallowed: type, \*Behavior (except selectionBehavior), transform, dynamicValue
 
+
+
 ##### [`CPGRecommendationDefinition`](http://build.fhir.org/ig/HL7/cqf-recommendations/StructureDefinition-cpg-recommendationdefinition.html)
 Profile diff:
  - `type` =
@@ -117,11 +119,12 @@ Profile diff:
  - each `action`:
    - definition[x] fixed to `canonical(ActivityDefinition)`, not PlanDefinition. So a Recommendation must be self-contained, and does not link to others (Any links to "subsequent" actions must be represented in a parent Strategy or Pathway definition)
 
-**Mapping Camino Pathways into Strategies**
-![Screen Shot 2020-08-06 at 2 45 22 PM](https://user-images.githubusercontent.com/13512036/89570035-97addc80-d7f3-11ea-8fee-5e2442f2523f.png)
+**Mapping Camino Pathways into Recommendations**
+![Screen Shot 2020-08-06 at 2 45 22 PM](https://user-images.githubusercontent.com/53485517/92508272-5d5ea300-f1d6-11ea-8af4-12b89f57d7e5.png)
 
 
 Camino "transitions" map into PlanDefinition as well, as the "applicability"-type conditions on actions. This is where the CQL determining whether an action is appropriate will be placed. 
+
 ![image](https://user-images.githubusercontent.com/13512036/89570452-38040100-d7f4-11ea-9fab-400361a0acc3.png)
 
 #### $apply operation
@@ -137,7 +140,7 @@ The `ActivityDefinition` resources represent the detailed definition of "actions
 
 `ActivityDefinition` maps fairly cleanly to the details within "Action Nodes" in Camino today.
 
-![Screen Shot 2020-08-06 at 2 43 44 PM](https://user-images.githubusercontent.com/13512036/89569842-49004280-d7f3-11ea-85fc-39dc3ce99539.png)
+![Screen Shot 2020-08-06 at 2 43 44 PM](https://user-images.githubusercontent.com/53485517/92508347-7ebf8f00-f1d6-11ea-840f-a6ae63327791.png)
 
 `ActivityDefinition` allows for a "statically" defined resource to be produced, using the `code`, `product`, and supporting fields to define a template for a resource of the right `kind`, but also allows for dynamic values and transformations, using the `dynamicValue` and `transform` fields.  My recommendation is we stick to "static" resources for simplicity.
 
