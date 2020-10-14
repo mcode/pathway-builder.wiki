@@ -40,5 +40,16 @@ Note: Before user authentication is implemented the `User` and `Workspace` colle
 | Service | Method | Description |
 | --- | --- | --- |
 | `/pathway?id={pathwayid}&user={userid}&workspace={workspaceid}` | `GET` | Gets a list of all the pathways matching the conditions. Each query param is optional. Once user authentication is added it will only return pathways which the user has access to. Returns 200 OK on success or 403 FORBIDDEN. |
-| `/pathway` | `POST` | Creates a new pathway in the database. Body is the new Pathway. Returns 201 CREATED on success. |
+| `/pathway` | `POST`| Creates a new pathway in the database. Body is the new Pathway. Returns 201 CREATED on success. |
 | `/pathway/id` | `PUT` | Updates the specific pathway. Body is the new Pathway. Returns 200 OK on success, 403 FORBIDDEN if not authorized, and 404 NOT FOUND if pathway with id `id` does not exist. |
+| `/criteria?id={criteriaid}&user={userid}&workspace={workspaceid}` | `GET` | Gets a list of all the criteria matching the conditions. Each query param is optional. Once user authentication is added it will only return criteria which the user has access to. Returns 200 OK on success or 403 FORBIDDEN. |
+| `/criteria` | `POST`| Creates a new criteria in the database. Body is the new Criteria. Returns 201 CREATED on success. |
+| `/criteria/id` | `PUT` | Updates the specific pathway. Body is the new Criteria. Returns 200 OK on success, 403 FORBIDDEN if not authorized, and 404 NOT FOUND if criteria with id `id` does not exist. |
+| `/workspace?id={workspaceid}` | `GET` | Gets a list of all the workspaces matching the conditions. Each query param is optional. Once user authentication is added it will only return workspaces which the user has access to. Returns 200 OK on success or 403 FORBIDDEN. |
+| `/workspace` | `POST`| Creates a new workspace in the database. Body is the new workspace. Returns 201 CREATED on success. |
+| `/workspace/id` | `PUT` | Updates the specific workspace. Body is the new workspace. Returns 200 OK on success, 403 FORBIDDEN if not authorized, and 404 NOT FOUND if workspace with id `id` does not exist. |
+| `/user?id={userid}` | `GET` | Gets a list of all users matching the conditions. Each query param is optional. Returns 200 OK on success. |
+| `/user` | `POST` | Creates a new user in the database. Body is the new user. Returns 201 CREATED on success. |
+| `/auth/login` | `POST` | Attempt to authorize a user. Body is the user (email and password). On success starts a new server session and returns 200 SUCCESS. | 
+
+
