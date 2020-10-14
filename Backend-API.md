@@ -6,7 +6,7 @@ The React frontend will make calls to the server API (using something like axios
 ## MongoDB
 MongoDB is a document-based NoSQL database which stores data as JSON. The [Mongoose](https://mongoosejs.com/) library is available for a Node app to connect to a MongoDB. Instructions on downloading and running MongoDB can be found [here](https://docs.mongodb.com/manual/administration/install-community/).
 
-## Collection Schemas
+### Collection Schemas
 Collections in Mongo are equivalent to Tables in SQL based databases. There are 4 collections - Pathway, Criteria, User, and Workspace. The schemas for each collection are as follows:
 ```javascript
 const Pathway = new Schema({
@@ -35,3 +35,10 @@ const Workspace = new Schema({
 });
 ```
 Note: Before user authentication is implemented the `User` and `Workspace` collections will not exist. The `userid` property on `Pathway` and `Criteria` will also not exist yet.
+
+## API
+| Service | Method | Description |
+| --- | --- | --- |
+| `/pathway?id={pathwayid}&user={userid}&workspace={workspaceid}` | `GET` | Gets a list of all the pathways matching the conditions. Each query param is optional. Once user authentication is added it will only return pathways which the user has access to. Returns 200 OK on success or 403 FORBIDDEN. |
+| `/pathway` | `POST` | Creates a new pathway in the database. Body is the new Pathway. Returns 201 CREATED on success. |
+| `/pathway/id` | `PUT` | Updates the specific pathway. Body is the new Pathway. Returns 200 OK on success, 403 FORBIDDEN if not authorized, and 404 NOT FOUND if pathway with id `id` does not exist. |
