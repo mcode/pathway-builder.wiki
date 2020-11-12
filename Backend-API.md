@@ -7,33 +7,16 @@ The React frontend will make calls to the server API (using something like axios
 MongoDB is a document-based NoSQL database which stores data as JSON. The [Mongoose](https://mongoosejs.com/) library is available for a Node app to connect to a MongoDB. Instructions on downloading and running MongoDB can be found [here](https://docs.mongodb.com/manual/administration/install-community/).
 
 ### Collection Schemas
-Collections in Mongo are equivalent to Tables in SQL based databases. There are 4 collections - Pathway, Criteria, User, and Workspace. The schemas for each collection are as follows:
+Collections in Mongo are equivalent to Tables in SQL based databases. There are 3 collections - Pathway, Criteria, and Workspace. The schemas for each collection are identical at the top level:
 ```javascript
-const Pathway = new Schema({
-	id: String, // Pathway ID (not MongoDB) – pathway.id
-        userid: String, // ID for the user who owns this pathway
-	pathway: Object // The actual pathway JSON
-});
-const Criteria = new Schema({
-	id: String, // Criteria ID (not MongoDB) – criteria.id
-	userid: String, // ID for the user who owns this criteria
-	criteria: Object // The actual criteria JSON
-});
-const User = new Schema({
-	userid: String, // Unique ID for this user
-	email: String,
-	password: String // Hashed password (bcrypt)
-});
-const Workspace = new Schema({
-	userid: String, // ID for the user who owns this workspace
-	name: String, // Name for the workspace
-	initials: String, // 2 character abbreviation
-	admin: String[], // List of user IDs w/ admin privileges
-	member: String[], // List of user IDs w/ member privileges
-	criteria: String[], // List of criteria IDs in workspace
-	pathway: String[], // List of pathway IDs in workspace
+const schema = new Schema({
+	metadata: Object, // Key value pairs for storing metadata (e.g. the owner of the pathway)
+	value: Object // The actual JSON mapping to the pathway, criteria or workspace model
 });
 ```
+
+The subdocuments in the `value` field align with the [respective data models used in the frontend](https://github.com/mcode/pathways/wiki/Pathway-Data-Model)
+
 Note: Before user authentication is implemented the `User` and `Workspace` collections will not exist. The `userid` property on `Pathway` and `Criteria` will also not exist yet.
 
 ## API
