@@ -10,6 +10,7 @@ MongoDB is a document-based NoSQL database which stores data as JSON. The [Mongo
 Collections in Mongo are equivalent to Tables in SQL based databases. There are 3 collections - Pathway, Criteria, and Workspace. The schemas for each collection are identical at the top level:
 ```javascript
 const schema = new Schema({
+        id: String, // The id of the artifact.  The same id as value.id
 	metadata: Object, // Key value pairs for storing metadata (e.g. the owner of the pathway)
 	value: Object // The actual JSON mapping to the pathway, criteria or workspace model
 });
